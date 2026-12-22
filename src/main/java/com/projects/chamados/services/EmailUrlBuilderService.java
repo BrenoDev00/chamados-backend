@@ -77,21 +77,24 @@ public class EmailUrlBuilderService {
           return this.encode(sb.toString());
      }
 
-
-     public String buildUrl(OpenTicket openTicket, Equipment opentTicketEquipment){
-          String outlookDomainUrl = "https://outlook.office365.com/mail/deeplink/compose?";
-          String emailSubject = this.buildEmailSubject(openTicket.getIdChamado());
-          String emailBody = this.buildEmailBody(openTicket, opentTicketEquipment);
-          StringBuilder url = new StringBuilder();
-
-          String carbonCopyList = emailCarbonCopyAddressList.stream()
+     private String buildCarbonCopyList(){
+          return emailCarbonCopyAddressList.stream()
                   .map(String::trim)
                   .map(this::encode)
                   .collect(Collectors.joining(","));
+     }
+
+     public String buildUrl(OpenTicket openTicket, Equipment opentTicketEquipment){
+          String outlookDomainUrl = "https://outlook.office365.com/mail/deeplink/compose?";
+          String emailRecipient = this.encode(this.emailRecipientAddress);
+          String emailSubject = this.buildEmailSubject(openTicket.getIdChamado());
+          String emailBody = this.buildEmailBody(openTicket, opentTicketEquipment);
+          String carbonCopyList = this.buildCarbonCopyList();
+          StringBuilder url = new StringBuilder();
 
           url.append(outlookDomainUrl);
           url.append("to=");
-          url.append(this.encode(this.emailRecipientAddress));
+          url.append(emailRecipient);
           url.append("&cc=");
           url.append(carbonCopyList);
           url.append("&subject=");
