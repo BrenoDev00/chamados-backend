@@ -35,7 +35,7 @@ public class TestConfig implements CommandLineRunner {
     @Override
     public void run(String... args){
         // instâncias de técnicos
-        var John = new Technician(null, "John Lorem Ipsum", "john@mail.com", TechnicianShift.DAYTIME, this.passwordEncoder.encode("123lorem."));
+        var John = new Technician(null, "NOC", "noc@mail.com", TechnicianShift.DAYTIME, this.passwordEncoder.encode("noc123"));
         var Marie = new Technician(null, "Marie Lorem Ipsum", "marie@mail.com", TechnicianShift.NIGHTTIME, this.passwordEncoder.encode("123ipsum."));
         var Andrew = new Technician(null, "Andrew Lorem Ipsum", "andrew@mail.com", TechnicianShift.DAYTIME, this.passwordEncoder.encode("123dolor."));
         var Paul = new Technician(null, "Paul Lorem Ipsum", "paul@mail.com", TechnicianShift.NIGHTTIME, this.passwordEncoder.encode("123sit."));
