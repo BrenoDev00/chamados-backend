@@ -18,11 +18,8 @@ public class EmailUrlBuilderService {
      private final DateTimeFormatter hourFormat = DateTimeFormatter.ofPattern("HH:mm");
      private final String delimiterCharacter = "==================================================";
 
-     @Value("${email.recipient.address}")
-     private String emailRecipientAddress;
-
-     @Value("${email.carbon.copy.address.list}")
-     private List<String> emailCarbonCopyAddressList;
+     @Value("${email.recipient.address.list}")
+     private List<String> emailRecipientAddressList;
 
      // URLEncoder troca espaço por "+", que o Outlook não entende como espaço
      private String encode(String value) {
@@ -77,26 +74,22 @@ public class EmailUrlBuilderService {
           return this.encode(sb.toString());
      }
 
-     private String buildCarbonCopyList(){
-          return emailCarbonCopyAddressList.stream()
+     private String buildEmailRecipientList(){
+          return this.encode(this.emailRecipientAddressList.stream()
                   .map(String::trim)
-                  .map(this::encode)
-                  .collect(Collectors.joining(","));
+                  .collect(Collectors.joining(";")));
      }
 
      public String buildUrl(OpenTicket openTicket, Equipment opentTicketEquipment){
           String outlookDomainUrl = "https://outlook.office365.com/mail/deeplink/compose?";
-          String emailRecipient = this.encode(this.emailRecipientAddress);
+          String emailRecipientList = this.buildEmailRecipientList();
           String emailSubject = this.buildEmailSubject(openTicket.getIdChamado());
           String emailBody = this.buildEmailBody(openTicket, opentTicketEquipment);
-          String carbonCopyList = this.buildCarbonCopyList();
           StringBuilder url = new StringBuilder();
 
           url.append(outlookDomainUrl);
           url.append("to=");
-          url.append(emailRecipient);
-          url.append("&cc=");
-          url.append(carbonCopyList);
+          url.append(emailRecipientList);
           url.append("&subject=");
           url.append(emailSubject);
           url.append("&body=");
