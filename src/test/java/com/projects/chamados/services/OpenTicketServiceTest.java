@@ -29,9 +29,7 @@ import static com.projects.chamados.constants.TechnicianConstants.TECHNICIAN_ONE
 import static org.assertj.core.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
-import static org.mockito.Mockito.never;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 public class OpenTicketServiceTest {
@@ -47,6 +45,13 @@ public class OpenTicketServiceTest {
     @Mock
     private TechnicianService technicianService;
 
+    @Mock
+    private EmailUrlBuilderService emailUrlBuilderService;
+
+    private String getEmailUrl(OpenTicket openTicket) {
+        return this.emailUrlBuilderService.buildUrl(openTicket, openTicket.getEquipment());
+    }
+
     @Test
     public void listAllBySearch() {
         var searchTerm = "CH-0001";
@@ -61,7 +66,7 @@ public class OpenTicketServiceTest {
         var openTicketList = this.openTicketService.listAllBySearch(searchTerm, page);
 
         assertThat(openTicketList.total()).isEqualTo(1);
-        assertThat(openTicketList.items().getFirst()).isEqualTo(new OpenTicketOutputDTO(openTicket));
+        assertThat(openTicketList.items().getFirst()).isEqualTo(new OpenTicketOutputDTO(openTicket, getEmailUrl(openTicket)));
         assertThat(openTicketList.items().size()).isEqualTo(1);
     }
 
@@ -97,7 +102,7 @@ public class OpenTicketServiceTest {
         assertThat(savedOpenTicket.getOpenedBy()).isEqualTo(TECHNICIAN_ONE);
         assertThat(savedOpenTicket.getFinishedBy()).isNull();
         assertThat(savedOpenTicket.getEquipment()).isEqualTo(EQUIPMENT_ONE);
-        assertThat(createdOpenTicket).isEqualTo(new OpenTicketOutputDTO(savedOpenTicket));
+        assertThat(createdOpenTicket).isEqualTo(new OpenTicketOutputDTO(savedOpenTicket, getEmailUrl(savedOpenTicket)));
     }
 
     @Test
@@ -115,7 +120,7 @@ public class OpenTicketServiceTest {
         assertThat(savedOpenTicket.getStatus()).isEqualTo(OpenTicketStatus.COMPLETED);
         assertThat(savedOpenTicket.getOpenedBy()).isEqualTo(TECHNICIAN_ONE);
         assertThat(savedOpenTicket.getFinishedBy()).isEqualTo(TECHNICIAN_ONE);
-        assertThat(createdOpenTicket).isEqualTo(new OpenTicketOutputDTO(savedOpenTicket));
+        assertThat(createdOpenTicket).isEqualTo(new OpenTicketOutputDTO(savedOpenTicket, getEmailUrl(savedOpenTicket)));
     }
 
     @Test
@@ -173,7 +178,7 @@ public class OpenTicketServiceTest {
 
         verify(this.openTicketRepository, never()).existsByIdChamado(anyString());
         verify(this.openTicketRepository).save(existingOpenTicket);
-        assertThat(updatedOpenTicket).isEqualTo(new OpenTicketOutputDTO(existingOpenTicket));
+        assertThat(updatedOpenTicket).isEqualTo(new OpenTicketOutputDTO(existingOpenTicket, getEmailUrl(existingOpenTicket)));
     }
 
     @Test
@@ -187,7 +192,7 @@ public class OpenTicketServiceTest {
         var updatedOpenTicket = this.openTicketService.updateById(OPEN_TICKET_ID, IN_PROGRESS_OTHER_ID_CHAMADO_INPUT);
 
         assertThat(existingOpenTicket.getIdChamado()).isEqualTo(OTHER_ID_CHAMADO);
-        assertThat(updatedOpenTicket).isEqualTo(new OpenTicketOutputDTO(existingOpenTicket));
+        assertThat(updatedOpenTicket).isEqualTo(new OpenTicketOutputDTO(existingOpenTicket, getEmailUrl(existingOpenTicket)));
         verify(this.openTicketRepository).save(existingOpenTicket);
     }
 
@@ -248,7 +253,7 @@ public class OpenTicketServiceTest {
 
         assertThat(existingOpenTicket.getStatus()).isEqualTo(OpenTicketStatus.COMPLETED);
         assertThat(existingOpenTicket.getFinishedBy()).isEqualTo(TECHNICIAN_ONE);
-        assertThat(updatedOpenTicket).isEqualTo(new OpenTicketOutputDTO(existingOpenTicket));
+        assertThat(updatedOpenTicket).isEqualTo(new OpenTicketOutputDTO(existingOpenTicket, getEmailUrl(existingOpenTicket)));
         verify(this.openTicketRepository).save(existingOpenTicket);
     }
 
