@@ -16,7 +16,6 @@ import java.util.stream.Collectors;
 public class EmailUrlBuilderService {
      private final DateTimeFormatter dateFormat = DateTimeFormatter.ofPattern("dd/MM/yyyy");
      private final DateTimeFormatter hourFormat = DateTimeFormatter.ofPattern("HH:mm");
-     private final String delimiterCharacter = "==================================================";
 
      @Value("${email.recipient.address.list}")
      private List<String> emailRecipientAddressList;
@@ -36,10 +35,11 @@ public class EmailUrlBuilderService {
      }
 
      private String buildEmailBody(OpenTicket openTicket, Equipment opentTicketEquipment){
+          String delimiterCharacter = "==================================================";
           StringBuilder sb = new StringBuilder();
           boolean isOpenTicketCompleted = openTicket.getStatus().equals(OpenTicketStatus.COMPLETED);
 
-          sb.append(this.delimiterCharacter + "\n");
+          sb.append(delimiterCharacter + "\n");
           sb.append("ID Chamado: ");
           sb.append(openTicket.getIdChamado());
           sb.append(" | ");
@@ -51,7 +51,7 @@ public class EmailUrlBuilderService {
           sb.append(opentTicketEquipment.getIdSefit() + "\n");
           sb.append("Status: ");
           sb.append(openTicket.getStatus().getDescription() + "\n");
-          sb.append(this.delimiterCharacter + "\n");
+          sb.append(delimiterCharacter + "\n");
 
           sb.append("Ocorrência: ");
           sb.append(openTicket.getIncident() + "\n");
@@ -61,7 +61,7 @@ public class EmailUrlBuilderService {
           sb.append(openTicket.getStartTime().format(hourFormat) + "\n");
 
           if(isOpenTicketCompleted){
-               sb.append(this.delimiterCharacter + "\n");
+               sb.append(delimiterCharacter + "\n");
                sb.append("Data fim: ");
                sb.append(openTicket.getEndDate().format(dateFormat) + "\n");
                sb.append("Hora fim: ");
