@@ -12,6 +12,7 @@ Repositório back-end do projeto de chamados.
 - Cadastrar, listar, editar, excluir, pesquisar e paginar equipamentos.
 - Listar e editar técnicos.
 - Autenticação JWT.
+- Envio de e-mail de chamados.
 
 ## Tecnologias utilizadas
 
@@ -33,7 +34,7 @@ Repositório back-end do projeto de chamados.
 
 ## [Repositório front-end](https://github.com/BrenoDev00/chamados-frontend)
 
-## URl para acessar a documentação Swagger do back-end durante desenvolvimento: http://localhost:8080/swagger-ui/index.html
+## URl para acessar a documentação Swagger do back-end durante desenvolvimento: "http://localhost:8080/swagger-ui/index.html"
 
 ## Como executar a aplicação full stack
 
