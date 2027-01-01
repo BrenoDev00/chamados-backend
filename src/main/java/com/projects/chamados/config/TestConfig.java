@@ -35,7 +35,7 @@ public class TestConfig implements CommandLineRunner {
     @Override
     public void run(String... args){
         // instâncias de técnicos
-        var John = new Technician(null, "John Lorem Ipsum", "john@mail.com", TechnicianShift.DAYTIME, this.passwordEncoder.encode("123lorem."));
+        var John = new Technician(null, "NOC", "noc@mail.com", TechnicianShift.DAYTIME, this.passwordEncoder.encode("noc123"));
         var Marie = new Technician(null, "Marie Lorem Ipsum", "marie@mail.com", TechnicianShift.NIGHTTIME, this.passwordEncoder.encode("123ipsum."));
         var Andrew = new Technician(null, "Andrew Lorem Ipsum", "andrew@mail.com", TechnicianShift.DAYTIME, this.passwordEncoder.encode("123dolor."));
         var Paul = new Technician(null, "Paul Lorem Ipsum", "paul@mail.com", TechnicianShift.NIGHTTIME, this.passwordEncoder.encode("123sit."));
@@ -48,10 +48,10 @@ public class TestConfig implements CommandLineRunner {
         var equipmentFive = new Equipment(null, "Rodovia Flores", "67876", EquipmentType.OCR, "0912", John);
 
         // instâncias de chamados
-        var openTicketOne = new OpenTicket(null, "1", OpenTicketStatus.COMPLETED, "Equipamento off-line", LocalDate.now(), LocalTime.now(), LocalDate.now().plusDays(2), LocalTime.now(), null, John, John, equipmentOne);
-        var openTicketTwo = new OpenTicket(null, "22", OpenTicketStatus.IN_PROGRESS, "Equipamento vandalizado", LocalDate.now(), LocalTime.now(), null, null, "Vandalizado.", Marie, null, equipmentTwo);
-        var openTicketThree = new OpenTicket(null, "67", OpenTicketStatus.COMPLETED, "Equipamento off-line", LocalDate.now(), LocalTime.now(), LocalDate.now().plusDays(2), LocalTime.now(), null, Paul, Paul, equipmentThree);
-        var openTicketFour = new OpenTicket(null, "98", OpenTicketStatus.COMPLETED, "Equipamento off-line", LocalDate.now(), LocalTime.now(), LocalDate.now().plusDays(2), LocalTime.now(), null, Marie, Paul, equipmentTwo);
+        var openTicketOne = new OpenTicket(null, "1", OpenTicketStatus.COMPLETED, "Equipamento off-line", LocalDate.now(), LocalTime.now(), LocalDate.now().plusDays(2), LocalTime.now(), "Vandalizado.", John, John, equipmentOne);
+        var openTicketTwo = new OpenTicket(null, "22", OpenTicketStatus.IN_PROGRESS, "Equipamento vandalizado", LocalDate.now(), LocalTime.now(), null, null, null, Marie, null, equipmentTwo);
+        var openTicketThree = new OpenTicket(null, "67", OpenTicketStatus.COMPLETED, "Equipamento off-line", LocalDate.now(), LocalTime.now(), LocalDate.now().plusDays(2), LocalTime.now(), "Voltou a operar sem intervenção técnica.", Paul, Paul, equipmentThree);
+        var openTicketFour = new OpenTicket(null, "98", OpenTicketStatus.COMPLETED, "Equipamento off-line", LocalDate.now(), LocalTime.now(), LocalDate.now().plusDays(2), LocalTime.now(), "Foi preciso trocar peças do equipamento.", Marie, Paul, equipmentTwo);
         var openTicketFive = new OpenTicket(null, "99", OpenTicketStatus.IN_PROGRESS, "Equipamento vandalizado", LocalDate.now(), LocalTime.now(), LocalDate.now().plusDays(2), LocalTime.now(), null, Paul, Marie, equipmentThree);
 
         // salvamento de entidades
